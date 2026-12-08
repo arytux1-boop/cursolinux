@@ -15,4 +15,4 @@ WORKDIR /root
 # Autenticación opcional: si defines TTYD_USER y TTYD_PASS en Railway,
 # la terminal pide usuario/clave; si no las defines, queda abierta.
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["sh", "-c", "ttyd -i 0.0.0.0 -p ${PORT:-7681} ${TTYD_USER:+-c $TTYD_USER:$TTYD_PASS} /root/entrypoint.sh"]
+CMD ["sh", "-c", "ttyd -W -i 0.0.0.0 -p ${PORT:-7681} ${TTYD_USER:+-c $TTYD_USER:$TTYD_PASS} /root/entrypoint.sh"]
